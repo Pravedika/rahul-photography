@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Digital Studio & Photography | Luxury Creative Studio</title>
+  <meta name="description" content="A world-class, premium, luxury photography & digital studio services for weddings, fashion, branding, commercial productions, and events.">
+  
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            primary: '#a855f7',
+            secondary: '#06b6d4',
+            accent: '#fbbf24',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Luxury Styles -->
+  <style>
+    body {
+      background-color: #050508;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050508;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #a855f7, #06b6d4);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #c084fc, #38bdf8);
+    }
+    
+    /* Glassmorphism Styles */
+    .glass {
+      background: rgba(13, 12, 22, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card {
+      background: rgba(20, 18, 33, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.25), inset 0 0 15px rgba(168, 85, 247, 0.1);
+      transform: translateY(-5px);
+    }
+    
+    .glass-input {
+      background: rgba(10, 10, 15, 0.5);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    .glass-input:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+      outline: none;
+    }
+    
+    /* Text Glows */
+    .text-glow-purple {
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 30%, #a855f7 70%, #06b6d4 100%);
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom cursor */
+    .custom-cursor {
+      width: 8px;
+      height: 8px;
+      background-color: #fff;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+    
+    .custom-cursor-glow {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      background-color: rgba(168, 85, 247, 0.05);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    }
+    
+    /* Infinite Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 25s linear infinite;
+    }
+    
+    /* Lenis Smoothness */
+    html.lenis {
+      height: auto;
+    }
+    .lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis-stopped {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-[#050508] relative">
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot" class="custom-cursor hidden md:block"></div>
+  <div id="cursor-glow" class="custom-cursor-glow hidden md:block"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-gradient-to-r from-primary via-secondary to-accent z-[100] origin-left scale-x-0 transition-transform duration-100" id="scroll-progress-bar"></div>
+
+  <!-- 1. GLASSMORPHISM NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/30">
+          <i data-lucide="camera" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-sans font-bold text-xl tracking-wider text-white">
+          RAHUL DIGITAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">STUDIO</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#" class="font-sans text-sm tracking-wide uppercase text-white hover:text-primary transition-colors font-medium">Home</a>
+        <a href="#services" class="font-sans text-sm tracking-wide uppercase text-slate-300 hover:text-white transition-colors font-medium">Services</a>
+        <a href="#about" class="font-sans text-sm tracking-wide uppercase text-slate-300 hover:text-white transition-colors font-medium">About Us</a>
+        <a href="#gallery" class="font-sans text-sm tracking-wide uppercase text-slate-300 hover:text-white transition-colors font-medium">Gallery</a>
+        <a href="#contact" class="font-sans text-sm tracking-wide uppercase text-slate-300 hover:text-white transition-colors font-medium">Contact</a>
+      </div>
+
+      <!-- Action -->
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="#contact" class="font-sans text-xs tracking-wider uppercase bg-gradient-to-r from-primary to-secondary text-white font-bold py-2.5 px-5 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/45 transition-all duration-300 hover:scale-105">
+          Book a Shoot
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6">
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#050508]/85 via-[#050508]/50 to-[#050508] z-10"></div>
+      <video autoPlay loop muted playsInline class="w-full h-full object-cover scale-105 opacity-45" src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c054f4d8d85f8e5d32db12b2e9d3e85e&profile_id=139&oauth2_token_id=57447761"></video>
+    </div>
+
+    <!-- Glowing Background Orbs -->
+    <div class="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-primary/10 blur-[100px] animate-pulse"></div>
+    <div class="absolute bottom-1/3 right-10 w-96 h-96 rounded-full bg-secondary/15 blur-[120px] animate-pulse" style="animation-delay: 2s"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+      <!-- Text Section -->
+      <div class="lg:col-span-7 text-left space-y-8">
+        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="font-sans text-xs uppercase tracking-widest text-slate-350">Award Winning Digital Studio</span>
+        </div>
+        
+        <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight tracking-tight text-white">
+          <span class="block">Capturing Moments.</span>
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent text-glow-purple">Creating Memories.</span>
+        </h1>
+        
+        <p class="font-sans text-lg text-slate-300 max-w-xl leading-relaxed">
+          Professional Photography & Digital Studio Services for Weddings, Events, Branding, Commercial Shoots & Creative Productions.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact" class="inline-flex items-center space-x-2 font-sans text-sm tracking-wider uppercase bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/45 transition-all duration-300 hover:scale-105">
+            <span>Book a Shoot</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#gallery" class="inline-flex items-center space-x-2 font-sans text-sm tracking-wider uppercase glass hover:bg-white/10 text-white font-bold py-4 px-8 rounded-xl border border-white/15 hover:border-primary/50 transition-all duration-300 hover:scale-105">
+            <span>View Gallery</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Camera Canvas -->
+      <div class="lg:col-span-5 w-full h-[350px] md:h-[500px]" id="canvas-container">
+        <!-- Interactive WebGL Canvas will be injected here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STATISTICS SECTION -->
+  <section class="relative py-20 px-6 bg-gradient-to-b from-[#050508] to-[#08080f] border-y border-white/5" id="stats">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="p-6 rounded-2xl glass border border-white/5">
+        <span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple count" data-target="1000">0</span><span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple">+</span>
+        <p class="font-sans text-sm uppercase tracking-widest text-slate-400 mt-2">Happy Clients</p>
+      </div>
+      <div class="p-6 rounded-2xl glass border border-white/5">
+        <span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple count" data-target="500">0</span><span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple">+</span>
+        <p class="font-sans text-sm uppercase tracking-widest text-slate-400 mt-2">Events Covered</p>
+      </div>
+      <div class="p-6 rounded-2xl glass border border-white/5">
+        <span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple count" data-target="10">0</span><span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple">+</span>
+        <p class="font-sans text-sm uppercase tracking-widest text-slate-400 mt-2">Years Experience</p>
+      </div>
+      <div class="p-6 rounded-2xl glass border border-white/5">
+        <span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple count" data-target="5">0</span><span class="font-sans text-4xl md:text-5xl font-extrabold text-white text-glow-purple"> Star</span>
+        <p class="font-sans text-sm uppercase tracking-widest text-slate-400 mt-2">Customer Rating</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES PAGE SECTION -->
+  <section class="py-24 px-6 relative overflow-hidden" id="services">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="text-center space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass border border-white/5">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          <span class="font-sans text-xs uppercase tracking-widest text-slate-350">Studio Offerings</span>
+        </div>
+        <h2 class="font-serif text-5xl md:text-6xl font-bold text-white tracking-tight">Our Services</h2>
+        <p class="font-sans text-slate-400 max-w-xl mx-auto">We combine high-end equipment, cinematic lighting, and premium art direction to produce digital visual assets of unmatched quality.</p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+        <!-- Service cards will be injected by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT US PAGE SECTION -->
+  <section class="py-24 px-6 bg-gradient-to-b from-[#08080f] to-[#050508] relative" id="about">
+    <div class="max-w-7xl mx-auto space-y-24">
+      <div class="text-center space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass border border-white/5">
+          <span class="font-sans text-xs uppercase tracking-widest text-slate-350">About Us</span>
+        </div>
+        <h2 class="font-serif text-5xl md:text-6xl font-bold text-white tracking-tight">Behind the Masterpieces</h2>
+      </div>
+
+      <!-- Story Side-by-Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+          <h3 class="font-serif text-3xl font-bold text-white">Redefining Visual Legacies since 2016.</h3>
+          <p class="font-sans text-slate-300 leading-relaxed">
+            Rahul Digital Studio was born out of a desire to break away from mundane snapshots and venture into true, high-fidelity fine art. We believe every couple, every brand, and every individual has a unique visual frequency, and our purpose is to capture it.
+          </p>
+          <p class="font-sans text-slate-300 leading-relaxed">
+            Over the last decade, we have traveled to the ends of the earth, documenting weddings in Italy, editorials in Paris, and commercial shoots in Tokyo. Guided by natural light, luxurious composition, and clean typography, our visual style remains timeless yet futuristic.
+          </p>
+        </div>
+
+        <!-- Overlapping visual cards layout -->
+        <div class="relative h-[400px] flex items-center justify-center">
+          <div class="w-[280px] h-[340px] rounded-2xl overflow-hidden glass-card border border-white/10 rotate-[-6deg] translate-x-[-30px] absolute z-10 transition-transform duration-500 hover:rotate-0 hover:z-30">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=400" alt="Behind the camera" class="w-full h-full object-cover grayscale opacity-85 hover:grayscale-0 transition-all duration-500">
+          </div>
+          <div class="w-[280px] h-[340px] rounded-2xl overflow-hidden glass-card border border-white/10 rotate-[6deg] translate-x-[30px] absolute z-20 transition-transform duration-500 hover:rotate-0 hover:z-30">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=400" alt="Studio setup" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-all duration-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Vision & Mission -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+        <div class="p-8 rounded-2xl glass-card border border-white/10 relative">
+          <div class="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-primary to-transparent"></div>
+          <h4 class="font-serif text-2xl font-bold text-white mb-4">Our Vision</h4>
+          <p class="font-sans text-slate-400 leading-relaxed text-sm">
+            To remain the global gold standard for luxury storytelling, marrying raw digital technology with organic human emotions to freeze moments that echo through lifetimes.
+          </p>
+        </div>
+        <div class="p-8 rounded-2xl glass-card border border-white/10 relative">
+          <div class="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-secondary to-transparent"></div>
+          <h4 class="font-serif text-2xl font-bold text-white mb-4">Our Mission</h4>
+          <p class="font-sans text-slate-400 leading-relaxed text-sm">
+            To deliver custom art-directed photography and cinematic digital suites, treating every wedding, event, model, and product as an award-winning creative canvas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALLERY PAGE SECTION -->
+  <section class="py-24 px-6 relative" id="gallery">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="text-center space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass border border-white/5">
+          <span class="font-sans text-xs uppercase tracking-widest text-slate-350">Portfolio</span>
+        </div>
+        <h2 class="font-serif text-5xl md:text-6xl font-bold text-white tracking-tight">Our Curated Gallery</h2>
+        <p class="font-sans text-slate-400 max-w-xl mx-auto">Browse through our luxury visual archives. Clean layouts, editorial lighting, and award-winning conceptual frames.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap justify-center gap-3" id="gallery-filters">
+        <!-- Filter buttons will be generated by JS -->
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8" id="gallery-grid">
+        <!-- Gallery cards will be dynamically outputted by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT PAGE SECTION -->
+  <section class="py-24 px-6 bg-gradient-to-b from-[#050508] to-[#0a0a0f] relative" id="contact">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="text-center space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass border border-white/5">
+          <span class="font-sans text-xs uppercase tracking-widest text-slate-350">Get in Touch</span>
+        </div>
+        <h2 class="font-serif text-5xl md:text-6xl font-bold text-white tracking-tight">Contact With Us</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Contact Details -->
+        <div class="lg:col-span-4 space-y-8">
+          <div class="space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-white">Let's Craft Your Story</h3>
+            <p class="font-sans text-sm text-slate-400 leading-relaxed">
+              Have a project, corporate event, or dream wedding coming up? Fill out our inquiry ledger, and our studio design leads will map out a bespoke visual plan.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-start space-x-4 p-4 rounded-xl glass border border-white/5">
+              <i data-lucide="map-pin" class="w-6 h-6 text-primary shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-sans text-xs font-bold text-white uppercase tracking-wider">Rahul Digital Studio</h4>
+                <p class="font-sans text-sm text-slate-400 mt-1">Bhanugudi, Kakinada, Andhra Pradesh 533436</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4 p-4 rounded-xl glass border border-white/5">
+              <i data-lucide="phone" class="w-6 h-6 text-secondary shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-sans text-xs font-bold text-white uppercase tracking-wider">Phone Hotline</h4>
+                <p class="font-sans text-sm text-slate-400 mt-1">+91 7569441388</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4 p-4 rounded-xl glass border border-white/5">
+              <i data-lucide="mail" class="w-6 h-6 text-primary shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-sans text-xs font-bold text-white uppercase tracking-wider">Email Inquiry</h4>
+                <p class="font-sans text-sm text-slate-400 mt-1">info@rahuldigitalstudio.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-8 p-8 rounded-2xl glass-card border border-white/10 relative">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label for="name" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Full Name</label>
+                <input id="name" type="text" required placeholder="Rahul Sharma" class="w-full p-3.5 rounded-xl glass-input font-sans text-sm">
+              </div>
+              <div class="space-y-2">
+                <label for="phone" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Mobile Number</label>
+                <input id="phone" type="tel" required placeholder="+91 9876543210" class="w-full p-3.5 rounded-xl glass-input font-sans text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label for="email" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Email Address</label>
+                <input id="email" type="email" required placeholder="rahul@example.com" class="w-full p-3.5 rounded-xl glass-input font-sans text-sm">
+              </div>
+              <div class="space-y-2">
+                <label for="service" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Service Required</label>
+                <select id="service" required class="w-full p-3.5 rounded-xl glass-input font-sans text-sm cursor-pointer bg-[#050508]">
+                  <!-- Injected by script -->
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label for="date" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Event Date</label>
+                <input id="date" type="date" required class="w-full p-3.5 rounded-xl glass-input font-sans text-sm cursor-pointer">
+              </div>
+              <div class="space-y-2">
+                <label for="location" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Location</label>
+                <input id="location" type="text" required placeholder="Udaipur, Rajasthan" class="w-full p-3.5 rounded-xl glass-input font-sans text-sm">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="message" class="font-sans text-xs font-bold uppercase tracking-wider text-slate-300">Message</label>
+              <textarea id="message" required rows="4" placeholder="Tell us details about your shoot theme, size, or design requirements..." class="w-full p-3.5 rounded-xl glass-input font-sans text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center space-x-2.5 font-sans text-sm tracking-wider uppercase bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 hover:scale-[1.02] cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Submit Inquiry Ledger</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="relative border-t border-white/5 bg-[#030306] overflow-hidden py-16 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="space-y-6">
+        <span class="font-sans font-bold text-xl tracking-wider text-white">
+          RAHUL DIGITAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">STUDIO</span>
+        </span>
+        <p class="font-sans text-sm text-slate-400 leading-relaxed">We capture the magic of your moments and elevate them into visual masterpieces. High-end photography & digital production.</p>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-sans text-sm font-bold uppercase tracking-wider text-white">Quick Links</h4>
+        <ul class="space-y-2 font-sans text-sm text-slate-450">
+          <li><a href="#" class="hover:text-primary transition-colors">Home</a></li>
+          <li><a href="#services" class="hover:text-primary transition-colors">Services</a></li>
+          <li><a href="#about" class="hover:text-primary transition-colors">About Us</a></li>
+          <li><a href="#gallery" class="hover:text-primary transition-colors">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-sans text-sm font-bold uppercase tracking-wider text-white">Legal</h4>
+        <ul class="space-y-2 font-sans text-sm text-slate-450">
+          <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-sans text-sm font-bold uppercase tracking-wider text-white">Support</h4>
+        <p class="font-sans text-sm text-slate-450">Mon - Sat: 9am - 9pm<br>info@rahuldigitalstudio.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden items-center justify-center p-6 cursor-zoom-out">
+    <button id="lightbox-close" class="absolute top-6 right-6 z-55 w-12 h-12 rounded-full glass hover:bg-white/10 border border-white/15 text-white flex items-center justify-center cursor-pointer">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button id="lightbox-prev" class="absolute left-6 w-12 h-12 rounded-full glass hover:bg-white/10 border border-white/15 text-white flex items-center justify-center cursor-pointer">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-4xl max-h-[80vh] relative select-none rounded-2xl overflow-hidden glass border border-white/10">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain rounded-2xl">
+      <div class="p-5 bg-black/80 border-t border-white/5 flex items-center justify-between">
+        <div>
+          <span id="lightbox-cat" class="font-sans text-[10px] uppercase tracking-widest text-primary font-bold"></span>
+          <h4 id="lightbox-title" class="font-serif text-lg font-bold text-white mt-0.5"></h4>
+        </div>
+      </div>
+    </div>
+    <button id="lightbox-next" class="absolute right-6 w-12 h-12 rounded-full glass hover:bg-white/10 border border-white/15 text-white flex items-center justify-center cursor-pointer">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- Success Notification overlay -->
+  <div id="success-overlay" class="fixed inset-0 z-50 bg-[#050508]/90 backdrop-blur-md hidden items-center justify-center p-6 text-center">
+    <div class="p-10 rounded-2xl glass border border-white/10 max-w-md space-y-6 shadow-2xl shadow-primary/25">
+      <div class="flex justify-center">
+        <div class="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-400/20">
+          <i data-lucide="check-circle" class="w-12 h-12"></i>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-serif text-3xl font-bold text-white">Inquiry Lodged!</h3>
+        <p class="font-sans text-sm text-slate-450" id="success-msg"></p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/5 border border-white/5 flex items-center space-x-3 text-left">
+        <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <p class="font-sans text-xs text-slate-350 leading-normal">
+          Redirecting to WhatsApp to send detailed specs to our photography coordinators...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web Libraries -->
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Custom Mouse Cursor and Trailing Light
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorGlow = document.getElementById('cursor-glow');
+
+    let mouseX = -100, mouseY = -100;
+    let glowX = -100, glowY = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    // Inertial glow follow
+    function updateGlow() {
+      const dx = mouseX - glowX;
+      const dy = mouseY - glowY;
+      glowX += dx * 0.15;
+      glowY += dy * 0.15;
+      cursorGlow.style.left = `${glowX}px`;
+      cursorGlow.style.top = `${glowY}px`;
+      requestAnimationFrame(updateGlow);
+    }
+    updateGlow();
+
+    // Hover scale effects
+    const clickables = document.querySelectorAll('a, button, input, select, textarea, select option');
+    clickables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorDot.classList.add('scale-[2.5]', 'bg-primary');
+        cursorGlow.classList.add('scale-[2.2]', 'border-secondary', 'bg-secondary/15');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorDot.classList.remove('scale-[2.5]', 'bg-primary');
+        cursorGlow.classList.remove('scale-[2.2]', 'border-secondary', 'bg-secondary/15');
+      });
+    });
+
+    // 2. Lenis Smooth Scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Scroll Progress bar
+    window.addEventListener('scroll', () => {
+      const scrollBar = document.getElementById('scroll-progress-bar');
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) : 0;
+      scrollBar.style.transform = `scaleX(${progress})`;
+      
+      // Navbar scroll effect
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        nav.classList.add('glass', 'py-3', 'shadow-lg');
+        nav.classList.remove('py-6');
+      } else {
+        nav.classList.remove('glass', 'py-3', 'shadow-lg');
+        nav.classList.add('py-6');
+      }
+    });
+
+    // 3. GSAP Counters & Anim
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.count').forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      gsap.to(counter, {
+        scrollTrigger: {
+          trigger: counter,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        innerText: target,
+        duration: 1.8,
+        snap: { innerText: 1 },
+        ease: 'power2.out'
+      });
+    });
+
+    // 4. Three.js Procedural 3D Camera Canvas
+    const canvasContainer = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, canvasContainer.clientWidth / canvasContainer.clientHeight, 0.1, 100);
+    camera.position.set(0, 0, 8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(canvasContainer.clientWidth, canvasContainer.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    canvasContainer.appendChild(renderer.domElement);
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+    const keyLight = new THREE.DirectionalLight(0xa855f7, 2);
+    keyLight.position.set(5, 5, 4);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0x06b6d4, 1.5);
+    fillLight.position.set(-5, 3, 2);
+    scene.add(fillLight);
+
+    // Camera Group
+    const cameraGroup = new THREE.Group();
+    scene.add(cameraGroup);
+
+    // Procedural Camera meshes
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0c0b14, roughness: 0.5, metalness: 0.3 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8b4fe, roughness: 0.1, metalness: 0.95 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.05, metalness: 0.9, transparent: true, opacity: 0.7 });
+
+    const bodyGeom = new THREE.BoxGeometry(3.6, 2.4, 1.2);
+    const bodyMesh = new THREE.Mesh(bodyGeom, bodyMat);
+    cameraGroup.add(bodyMesh);
+
+    const lensBaseGeom = new THREE.CylinderGeometry(1.2, 1.2, 0.4, 32);
+    lensBaseGeom.rotateX(Math.PI / 2);
+    const lensBase = new THREE.Mesh(lensBaseGeom, chromeMat);
+    lensBase.position.set(0, 0, 0.8);
+    cameraGroup.add(lensBase);
+
+    const lensOuterGeom = new THREE.CylinderGeometry(1.0, 1.0, 0.6, 32);
+    lensOuterGeom.rotateX(Math.PI / 2);
+    const lensOuter = new THREE.Mesh(lensOuterGeom, bodyMat);
+    lensOuter.position.set(0, 0, 1.2);
+    cameraGroup.add(lensOuter);
+
+    const glassGeom = new THREE.CylinderGeometry(0.9, 0.9, 0.05, 32);
+    glassGeom.rotateX(Math.PI / 2);
+    const lensGlass = new THREE.Mesh(glassGeom, glassMat);
+    lensGlass.position.set(0, 0, 1.5);
+    cameraGroup.add(lensGlass);
+
+    // Anim Loop
+    let targetRX = 0, targetRY = 0;
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = -(e.clientY / window.innerHeight) * 2 + 1;
+      targetRX = y * 0.25;
+      targetRY = x * 0.35;
+    });
+
+    function animate(time) {
+      requestAnimationFrame(animate);
+      cameraGroup.rotation.x += (targetRX - cameraGroup.rotation.x) * 0.05;
+      cameraGroup.rotation.y += (targetRY + window.scrollY * 0.003 - cameraGroup.rotation.y) * 0.05;
+      cameraGroup.position.y = Math.sin(time * 0.0015) * 0.15;
+      renderer.render(scene, camera);
+    }
+    animate(0);
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = canvasContainer.clientWidth / canvasContainer.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(canvasContainer.clientWidth, canvasContainer.clientHeight);
+    });
+
+    // 5. Data generation: Services & Gallery
+    const services = [
+      { title: "Wedding Photography", desc: "Editorial-style capture of your holy vows. We document real, unfiltered emotions, tears, and joy in cinematic detail.", icon: "camera" },
+      { title: "Wedding Videography", desc: "Full-scale cinematic films of your wedding journey, captured in 4K with Dolby Audio and luxury edit suites.", icon: "video" },
+      { title: "Pre-Wedding Shoots", desc: "Conceptual and romantic storytelling in exotic destinations. Scripted and styled by premium directors.", icon: "sparkles" },
+      { title: "Baby Shoots", desc: "Adorable, safe, and highly artistic captures of your little ones in whimsical, dream-like sets.", icon: "smile" },
+      { title: "Maternity Photography", desc: "Celebrating motherhood. Elegant, soft-lit portrait sessions that honor the magical onset of new life.", icon: "baby" },
+      { title: "Birthday Events", desc: "Vibrant and energetic event coverage. We preserve the laughter, cake cutting, and chaotic joy of birthdays.", icon: "cake" },
+      { title: "Corporate Events", desc: "Crisp and professional documentation of galas, summits, board meetings, and high-profile corporate events.", icon: "briefcase" },
+      { title: "Drone Photography", desc: "Aereal views of landscapes, estates, and events captured with state-of-the-art cinematic heavy-lift drones.", icon: "plane" },
+      { title: "Fashion Photography", desc: "High-fashion editorials, lookup shoots, and ramp walk visual design. Designed for premium designers and models.", icon: "shirt" },
+      { title: "Product Photography", desc: "Luxury studio captures of perfumes, cosmetics, watches, and couture. Focus on premium lighting & texturing.", icon: "package" },
+      { title: "Commercial Advertising", desc: "Full-scale visual campaigns for TVCs, magazines, billboards, and high-impact social media promotions.", icon: "megaphone" },
+      { title: "Album Designing", desc: "Flush-mount leather bound glassmorphic albums, printed in luxury labs with archival inks to last generations.", icon: "book-open" },
+    ];
+
+    const servicesGrid = document.getElementById('services-grid');
+    const serviceSelector = document.getElementById('service');
+    services.forEach(srv => {
+      // Inject dropdown options
+      const opt = document.createElement('option');
+      opt.value = srv.title;
+      opt.textContent = srv.title;
+      serviceSelector.appendChild(opt);
+
+      // Inject cards
+      const card = document.createElement('div');
+      card.className = "relative rounded-2xl glass-card p-8 border border-white/10 group cursor-default flex flex-col justify-between";
+      card.innerHTML = `
+        <div class="space-y-6">
+          <div class="relative w-16 h-16 flex items-center justify-center rounded-2xl glass border border-white/15 shadow-inner">
+            <i data-lucide="${srv.icon}" class="w-8 h-8 text-white"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-serif text-2xl font-bold text-white">${srv.title}</h3>
+            <p class="font-sans text-sm text-slate-400 leading-relaxed">${srv.desc}</p>
+          </div>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
+          <a href="#contact" class="font-sans text-xs uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-300 flex items-center space-x-1.5 font-bold group-hover:text-primary">
+            <span>Book Inquiry</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `;
+      servicesGrid.appendChild(card);
+    });
+
+    // Gallery Masonry
+    const galleryItems = [
+      { id: 1, title: "Royal Vows at Udaipur", category: "Weddings", image: src="https://i.pinimg.com/1200x/36/14/4a/36144a108a15c108ad6031702b62e214.jpg", aspect: "aspect-[2/3]" },
+      { id: 2, title: "The Garland Exchange", category: "Weddings", image:"https://images.pexels.com/photos/16151770/pexels-photo-16151770/free-photo-of-traditional-wedding-ceremony.jpeg?w=1260&h=750&dpr=2",aspect: "aspect-[2/3]" },
+      { id: 3, title: "Sacred Walk", category: "Weddings", image:"https://i.pinimg.com/736x/bb/b0/cd/bbb0cdfdf1548eb0a5ee16dcd79f52c0.jpg", aspect: "aspect-[2/3]" },
+      { id: 4, title: "Waves Of Forever", category: "Pre-Wedding", image: "https://i.pinimg.com/736x/47/cd/39/47cd395408aebd4c70243ef4cf283b44.jpg", aspect: "aspect-[3/4]" },
+      { id: 5, title: "Wanderlust Couple", category: "Pre-Wedding", image: "https://i.pinimg.com/736x/63/9d/36/639d3681cefc126a73f1ea9b0a3834cc.jpg", aspect: "aspect-[3/4]" },
+      { id: 6, title:"Green Symphony", category: "Pre-Wedding",image:"https://i.pinimg.com/736x/f2/b8/c1/f2b8c1afde85e80be1cdb8a886f82166.jpg", aspect: "aspect-[3/4]" },
+      { id: 7, title: "Dreamy Look", category: "Baby Shoots", image:"https://littlestories.co.in/wp-content/uploads/2021/05/baby.photoshoot.gurgaon.delhi_-1.jpg", aspect: "aspect-[2/3]" },
+      { id: 8, title:"Tiny GentleMen",category:"Baby Shoots",image:"https://bangalorephotographers.in/images/gallery/Baby-shoot-studio.jpg",aspect: "aspect-[2/3]"},
+      { id: 9, title:"Fairy Blossom",category:"Baby Shoots",image:"https://scontent.frja2-1.fna.fbcdn.net/v/t1.6435-9/120909722_1730035757172441_6783288294130675725_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=p180x540&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=JZK_jLG0leMQ7kNvwHzHO7B&_nc_oc=AdpnG2Tkbsca5UDkrfOxdNouoTqnWDdEvugn717zpDi7Ipwg_XPBzuD9qa6XoyyGoPo&_nc_zt=23&_nc_ht=scontent.frja2-1.fna&_nc_gid=YvMdfy65_aXOOyK7ZbEKzA&_nc_ss=7a289&oh=00_Af9xzrkVHJZRKfYMbO2d_BZkxVVi9V60buVNCOXhRq0eJw&oe=6A61BB88",aspect: "aspect-[2/3]"},
+      { id: 10, title: "Runway Editorial", category: "Fashion", image:"https://images.pexels.com/photos/17014135/pexels-photo-17014135/free-photo-of-young-woman-in-a-wool-winter-coat.jpeg?w=1260&h=750&dpr=2", aspect: "aspect-[2/3]" },
+      { id: 11, title: "Fashion Forward", category: "Fashion", image:"https://images.pexels.com/photos/23484030/pexels-photo-23484030/free-photo-of-portrait-of-a-female-model-wearing-a-gray-sweater-dress.jpeg?w=1260&h=750&dpr=2", aspect: "aspect-[2/3]" },
+      { id: 12, title: "Runway Royalty", category: "Fashion", image:"https://images.pexels.com/photos/33670787/pexels-photo-33670787/free-photo-of-elegant-young-woman-posing-outdoors-in-baku.jpeg?w=1260&h=750&dpr=2", aspect: "aspect-[2/3]" },
+      { id: 13, title: "Luminescent Perfume", category: "Commercial Shoots", image: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600", aspect: "aspect-[2/3]" },
+      { id: 14, title: "Mountain Peak Horizon", category: "Drone Shoots", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600", aspect: "aspect-[16/9]" },
+      { id: 15, title: "Featured Beauty", category: "Drone Shoots", image:"https://i.pinimg.com/736x/97/ef/9e/97ef9e8633d431240884e70034139796.jpg", aspect: "aspect-[16/9]" }
+    ];
+
+    const galleryFilters = document.getElementById('gallery-filters');
+    const galleryGrid = document.getElementById('gallery-grid');
+    const categories = ["All", "Weddings", "Pre-Wedding", "Baby Shoots", "Fashion", "Drone Shoots", "Commercial Shoots"];
+
+    // Render Filters
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = `px-5 py-2.5 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
+        cat === "All" ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent" : "glass border-white/10 text-slate-350"
+      }`;
+      btn.textContent = cat;
+      btn.addEventListener('click', () => {
+        // Toggle selected styling
+        document.querySelectorAll('#gallery-filters button').forEach(b => {
+          b.className = "px-5 py-2.5 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer glass border-white/10 text-slate-350";
+        });
+        btn.className = "px-5 py-2.5 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer bg-gradient-to-r from-primary to-secondary text-white border-transparent";
+        
+        // Filter grid
+        filterGallery(cat);
+      });
+      galleryFilters.appendChild(btn);
+    });
+
+    // Render Gallery
+    function renderGallery(itemsToRender) {
+      galleryGrid.innerHTML = '';
+      itemsToRender.forEach((item, index) => {
+        const itemIndex = galleryItems.findIndex(g => g.id === item.id);
+        const card = document.createElement('div');
+        card.className = "break-inside-avoid relative rounded-2xl overflow-hidden glass-card border border-white/10 group mb-8 cursor-pointer";
+        card.innerHTML = `
+          <div class="relative w-full ${item.aspect} overflow-hidden">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="font-sans text-[10px] uppercase tracking-widest text-primary font-black">${item.category}</span>
+              <h3 class="font-serif text-lg font-bold text-white leading-snug">${item.title}</h3>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => showLightbox(itemIndex));
+        galleryGrid.appendChild(card);
+      });
+    }
+    renderGallery(galleryItems);
+
+    function filterGallery(category) {
+      if (category === "All") {
+        renderGallery(galleryItems);
+      } else {
+        const filtered = galleryItems.filter(item => item.category === category);
+        renderGallery(filtered);
+      }
+    }
+
+    // 6. Lightbox Modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCat = document.getElementById('lightbox-cat');
+    let currentLightboxIndex = 0;
+
+    function showLightbox(index) {
+      currentLightboxIndex = index;
+      const item = galleryItems[index];
+      lightboxImg.src = item.image;
+      lightboxTitle.textContent = item.title;
+      lightboxCat.textContent = item.category;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.remove('flex');
+      lightbox.classList.add('hidden');
+    });
+
+    document.getElementById('lightbox-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex + 1) % galleryItems.length;
+      showLightbox(currentLightboxIndex);
+    });
+
+    document.getElementById('lightbox-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex - 1 + galleryItems.length) % galleryItems.length;
+      showLightbox(currentLightboxIndex);
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('flex');
+      lightbox.classList.add('hidden');
+    });
+
+    // 7. Contact Form WhatsApp deep link
+    const contactForm = document.getElementById('contact-form');
+    const successOverlay = document.getElementById('success-overlay');
+    const successMsg = document.getElementById('success-msg');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const location = document.getElementById('location').value;
+      const message = document.getElementById('message').value;
+
+      // 1. Save to Local Storage
+      const inquiries = JSON.parse(localStorage.getItem('elite_studio_inquiries') || '[]');
+      inquiries.push({ name, phone, email, service, date, location, message, timestamp: new Date().toISOString() });
+      localStorage.setItem('elite_studio_inquiries', JSON.stringify(inquiries));
+
+      // 2. Show Success Popup
+      successMsg.innerHTML = `Thank you, <span class="text-white font-bold">${name}</span>. Your details have been stored securely in our registry.`;
+      successOverlay.classList.remove('hidden');
+      successOverlay.classList.add('flex');
+
+      // 3. Open WhatsApp after 2 seconds
+      setTimeout(() => {
+        const formattedMsg = `Hello Team,
+
+New Photography Inquiry Received
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+Event Date: ${date}
+Location: ${location}
+
+Message:
+${message}
+
+Please contact the customer.`;
+
+        const businessNum = "919876543210";
+        const whatsappUrl = `https://wa.me/${businessNum}?text=${encodeURIComponent(formattedMsg)}`;
+        window.open(whatsappUrl, '_blank');
+        successOverlay.classList.remove('flex');
+        successOverlay.classList.add('hidden');
+        contactForm.reset();
+      }, 2500);
+    });
+
+    // Re-trigger icon updates for newly injected elements
+    lucide.createIcons();
+  </script>
+</body>
+</html>
